@@ -1,0 +1,52 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: black;
+    color: white;
+    display : flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg,#131313, #131313,#310909, #220101,#280a0a, #131313, #131313);
+}
+
+.quiz-container {
+     background-image: url("Diwali.1.JPG");
+     background-size: cover;
+     background-position: center;
+     background-repeat: no-repeat;
+    padding: 80px;
+    border-radius: 15px;
+    text-align: center;
+    width : 410px;
+}
+
+button {
+    background-color: rgb(20, 12, 12);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#ans-btn {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+}
+
+.a-btn {
+    width: 100%;
+    min-height: 65px;
+    padding: 12px;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+#start-btn {
+    display: block;
+    margin: 20px auto;
+}
