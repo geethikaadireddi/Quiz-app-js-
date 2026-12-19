@@ -57,7 +57,8 @@ startButton.addEventListener("click", function() {
     queselement.textContent = (qindex+1) + ". " + questionares[qindex].question;
     answerButtons.forEach(function(button, index){
             button.disabled = false;
-            button.textContent = questionares[qindex].options[index]
+            button.textContent = questionares[qindex].options[index];
+            button.classList.remove("correct", "wrong");
         });
         scoreelement.textContent = " " ;
 });
@@ -70,9 +71,21 @@ answerButtons.forEach(function(button){
         });
         if(button.textContent === questionares[qindex].answer) {
             scored++;
+            button.classList.add("correct");
             //resultelement.textContent = "Correct answer";
         }
-        qindex++;
+        else{
+            button.classList.add("wrong");
+
+            answerButtons.forEach(function(button){
+                if(button.textContent === questionares[qindex].answer){
+                    button.classList.add("correct");
+                }
+            });
+        }
+        setTimeout(function() {
+           // Move to the next question here
+            qindex++;
         if(qindex == questionares.length) {
             if(scored >= 4) queselement.textContent = "U know me very well!😭"; 
             else queselement.textContent = "We should hangout more ofter🥲"; 
@@ -83,6 +96,7 @@ answerButtons.forEach(function(button){
         else{
         queselement.textContent = (qindex+1) + ". " + questionares[qindex].question;
         answerButtons.forEach(function(button, index){
+             button.classList.remove("correct", "wrong");
             button.textContent = questionares[qindex].options[index];
         });
         answerButtons.forEach(function(button){
@@ -90,5 +104,7 @@ answerButtons.forEach(function(button){
         });
         document.getElementById("ans-btn").style.display = "grid";
         }
+        }, 1200);
+       
     });
 });
